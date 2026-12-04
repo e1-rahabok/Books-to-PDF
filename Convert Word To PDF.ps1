@@ -138,7 +138,7 @@ Write-Host ""
 
 # Upload new or changed PDFs to the Vercel Blob store
 try {
-    & (Join-Path $PSScriptRoot "Upload PDFs To Vercel.ps1") -PdfFolderPath $pdfFolderPath -BookNames $wordFiles.BaseName
+    & (Join-Path $PSScriptRoot "Upload PDFs To Vercel.ps1") -PdfFolderPath $pdfFolderPath -WordFolderPath $wordFolderPath -BookNames $wordFiles.BaseName
 } catch {
     Wait-AndExit 1
 }

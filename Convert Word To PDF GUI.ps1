@@ -468,7 +468,8 @@ function Write-UploadLine($line) {
         $script:uploadName = $matches[1]
         Set-Row (Get-RowIndex $script:uploadName) "Uploading" ([Theme]::Accent2) 0 $true
     }
-    if ($text -match "UPLOADED:") {
+    # Only PDF uploads move a document row (TOC files are not shown in the window)
+    if ($text -match "UPLOADED:" -and $text -match "\.pdf") {
         Set-Row (Get-RowIndex $script:uploadName) "Uploaded" ([Theme]::Good) 100 $false
     }
 }
@@ -567,7 +568,7 @@ function Start-Upload {
     }
 
     $bookNames = @($script:wordFiles.BaseName)
-    $script:job = Start-Job -FilePath $uploadScript -ArgumentList $pdfFolderPath, $bookNames
+    $script:job = Start-Job -FilePath $uploadScript -ArgumentList $pdfFolderPath, $wordFolderPath, (Join-Path $pdfFolderPath "TOC"), $bookNames
     $script:state      = "Uploading"
     $script:jobStart   = Get-Date
     $script:uploadName = ""
