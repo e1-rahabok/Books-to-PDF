@@ -23,6 +23,10 @@ After converting, the script runs `Upload PDFs To Vercel.ps1`, which uploads eac
 - The hashes are saved to `%USERPROFILE%\.secrets\vercel-upload-state.json`. Delete that file to upload everything again.
 - You can run `Upload PDFs To Vercel.ps1` on its own to upload without converting.
 
+### Table of contents files
+
+Before uploading, `Make TOC Word Files.ps1` writes one small Word file per book into the `TOC` folder next to the PDFs. Each file keeps only the Heading 1-7 paragraphs of the manuscript, with their styles. It is rebuilt only when the Word source is newer than the TOC file. These files are uploaded to `downloads/toc/<name>.docx` with the same hash check as the PDFs. They are not shown in the progress window; only a failure to create one is logged.
+
 ### Credential setup (one time)
 
 The upload needs the store's read-write token. **The token is never stored in this repository.** To save it:
