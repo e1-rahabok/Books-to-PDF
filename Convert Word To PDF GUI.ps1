@@ -572,7 +572,7 @@ function Start-Upload {
     $script:state      = "Uploading"
     $script:jobStart   = Get-Date
     $script:uploadName = ""
-    $lblStatus.Text    = "Uploading PDFs to Vercel Blob..."
+    $lblStatus.Text    = "Building the complete pack and uploading to Vercel Blob..."
     Write-Log "All documents processed. Uploading to Vercel Blob..."
 }
 

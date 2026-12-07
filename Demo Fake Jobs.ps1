@@ -50,10 +50,14 @@ function New-DemoConvertJob($docxPath, $pdfPath) {
 function New-DemoUploadJob {
     $timeline = @()
     $at    = 0
-    $count = $demoNames.Count
-    $timeline += @{ At = $at; Text = "Vercel Blob: checking $count PDF(s) for changes, uploading only changed files to 'downloads/'" }
+    $count = $demoNames.Count + 1   # the books, then the complete pack
+    $timeline += @{ At = $at; Text = "Complete pack: building 'Isvara Complete Pack.zip' from 22 file(s)..." }
+    $at += 1500
+    $timeline += @{ At = $at; Text = "Complete pack: built 'Isvara Complete Pack.zip' (3.2 MB) in 2 seconds." }
     $at += 400
-    for ($i = 0; $i -lt $count; $i++) {
+    $timeline += @{ At = $at; Text = "Vercel Blob: checking $count file(s) for changes, uploading only changed files to 'downloads/'" }
+    $at += 400
+    for ($i = 0; $i -lt $demoNames.Count; $i++) {
         $name = $demoNames[$i]
         $n    = $i + 1
         if ($i -eq 0) {
@@ -66,6 +70,10 @@ function New-DemoUploadJob {
         $timeline += @{ At = $at; Text = "`r[$n/$count] UPLOADED: https://demo.invalid/downloads/$name.pdf" }
         $at += 400
     }
+    $timeline += @{ At = $at; Text = "[$count/$count] Uploading 'Isvara Complete Pack.zip' (3.2 MB)..." }
+    $at += 1500
+    $timeline += @{ At = $at; Text = "`r[$count/$count] UPLOADED: https://demo.invalid/downloads/Isvara%20Complete%20Pack.zip" }
+    $at += 400
     return New-DemoJob ($at + 300) $timeline $null
 }
 

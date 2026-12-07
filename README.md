@@ -1,6 +1,6 @@
 # Books to PDF
 
-A one-click Windows tool that converts the Word manuscripts of *The Guide* into PDFs and uploads them to Vercel Blob storage.
+A one-click Windows tool that converts the Word manuscripts of *The Guide* into PDFs and uploads them to Vercel Blob storage, together with a single zip of all editable files (*Isvara Complete Pack.zip*).
 
 ## What it does
 
@@ -27,6 +27,24 @@ After converting, the script runs `Upload PDFs To Vercel.ps1`, which uploads eac
 
 Before uploading, `Make TOC Word Files.ps1` writes one small Word file per book into the `TOC` folder next to the PDFs. Each file keeps only the Heading 1-7 paragraphs of the manuscript, with their styles. It is rebuilt only when the Word source is newer than the TOC file. These files are uploaded to `downloads/toc/<name>.docx` with the same hash check as the PDFs. They are not shown in the progress window; only a failure to create one is logged.
 
+### Complete pack zip
+
+After the TOC files, `Make Complete Pack.ps1` builds **Isvara Complete Pack.zip**, one download with everything readers can edit. It contains these folders under `C:\Users\iwan rahabok\Box\Private Cloud Management`, with their paths kept inside the zip:
+
+- `The Guide\Editable format` (the Word manuscripts)
+- `Calculators`
+- `Diagrams`
+- `Reports`
+
+Hidden files and Word's `~$` lock files are left out. Subfolders are included.
+
+- **Rebuilt only on a change.** The script hashes (SHA-256) every file in the four folders and compares the list with the one the current zip was built from. The zip is rebuilt only when a file was added, removed, renamed or changed. Otherwise the log shows `Complete pack: no change`.
+- **Kept off Box.** The zip is written to `%LOCALAPPDATA%\BooksToPDF\Isvara Complete Pack.zip`, with the file list it was built from in `Isvara Complete Pack.zip.sources.txt`. Delete either file to force a rebuild.
+- **Uploaded like the PDFs.** It goes to `downloads/Isvara Complete Pack.zip` with the same hash check and replaces the previous version, so its URL stays the same.
+- If one of the four folders is missing, the zip is not rebuilt (a partial pack is never uploaded) and the log says which folder.
+- The window shows the pack's progress in the log only; it has no document row.
+- You can run `.\Make Complete Pack.ps1` on its own to build the zip without uploading.
+
 ### Credential setup (one time)
 
 The upload needs the store's read-write token. **The token is never stored in this repository.** To save it:
@@ -42,8 +60,10 @@ The token is encrypted with Windows DPAPI and saved to `%USERPROFILE%\.secrets\v
 | --- | --- |
 | Word source (`$wordFolderPath`) | `C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide\Editable format` |
 | PDF output (`$pdfFolderPath`) | `C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide` |
+| Complete pack sources (`$PackRoot`, `$PackFolders`) | `The Guide\Editable format`, `Calculators`, `Diagrams` and `Reports` under `C:\Users\iwan rahabok\Box\Private Cloud Management` |
+| Complete pack zip (`$ZipPath`) | `%LOCALAPPDATA%\BooksToPDF\Isvara Complete Pack.zip` |
 
-Edit the two variables at the top of the script to change them.
+Edit the two variables at the top of the script to change the Word and PDF folders. The pack folders are parameters of `Make Complete Pack.ps1`.
 
 ## Requirements
 
