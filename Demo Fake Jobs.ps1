@@ -2,7 +2,7 @@
 # Nothing is converted, uploaded or sent. Each job waits a few seconds and replays canned output,
 # so the window can be tried out safely. Demo files live in the temp folder, not in the Box folders.
 
-$demoRoot       = Join-Path $env:TEMP "BooksToPDF-Demo"
+$demoRoot       = Join-Path $env:TEMP "LaptopToVercel-Demo"
 $demoWordFolder = Join-Path $demoRoot "Word"
 $demoPdfFolder  = Join-Path $demoRoot "PDF"
 $demoNames      = @("Executive Summary", "PART 1 - Concepts", "PART 2 - Consumption", "PART 3 - Counters", "PART 4 - Miscellaneous")

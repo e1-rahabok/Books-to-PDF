@@ -9,11 +9,11 @@ param([switch]$Demo)
 $wordFolderPath   = "C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide\Editable format"
 $pdfFolderPath    = "C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide"
 $uploadScript     = Join-Path $PSScriptRoot "Upload PDFs To Vercel.ps1"
-$iconPath         = Join-Path $PSScriptRoot "Books to PDF.ico"
+$iconPath         = Join-Path $PSScriptRoot "Laptop to Vercel.ico"
 $hangLimitSeconds = 45   # Word at 0% CPU for this long is treated as hung
 $maxRows          = 5    # the window has room for this many document rows
-$errorLog         = Join-Path $env:TEMP "BooksToPDF-error.log"   # unexpected errors are written here
-$lastRunFile      = Join-Path $env:LOCALAPPDATA "BooksToPDF\last-run.txt"   # when the last run finished
+$errorLog         = Join-Path $env:TEMP "LaptopToVercel-error.log"   # unexpected errors are written here
+$lastRunFile      = Join-Path $env:LOCALAPPDATA "LaptopToVercel\last-run.txt"   # when the last run finished
 
 if ($Demo) {
     . (Join-Path $PSScriptRoot "Demo Fake Jobs.ps1")
@@ -688,7 +688,7 @@ $form.Add_Shown({
     Show-Overall
     Show-LastRun
     $lblStatus.Text = "Ready: $script:total document(s). Press Start to convert and upload."
-    Write-Log "Books to PDF: $script:total Word document(s) in '$wordFolderPath'"
+    Write-Log "Laptop to Vercel: $script:total Word document(s) in '$wordFolderPath'"
     if ($script:total -gt $maxRows) {
         Write-Log "The list shows the first $maxRows documents; all $script:total are still processed."
     }
@@ -700,7 +700,7 @@ $form.Add_FormClosing({
     if ($script:state -eq "Converting" -or $script:state -eq "Uploading") {
         $answer = [System.Windows.Forms.MessageBox]::Show(
             "A conversion or upload is still running. Stop it and close?",
-            "Books to PDF",
+            "Laptop to Vercel",
             [System.Windows.Forms.MessageBoxButtons]::YesNo,
             [System.Windows.Forms.MessageBoxIcon]::Warning)
         if ($answer -ne [System.Windows.Forms.DialogResult]::Yes) {

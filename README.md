@@ -1,6 +1,6 @@
-# Books to PDF
+# Laptop to Vercel
 
-A one-click Windows tool that converts the Word manuscripts of *The Guide* into PDFs and uploads them to Vercel Blob storage, together with a single zip of all editable files (*Isvara Complete Pack.zip*).
+A one-click Windows tool (formerly *Books to PDF*) that converts the Word manuscripts of *The Guide* into PDFs and uploads them to Vercel Blob storage, together with a single zip of all editable files (*Isvara Complete Pack.zip*).
 
 ## What it does
 
@@ -39,7 +39,7 @@ After the TOC files, `Make Complete Pack.ps1` builds **Isvara Complete Pack.zip*
 Hidden files and Word's `~$` lock files are left out. Subfolders are included.
 
 - **Rebuilt only on a change.** The script hashes (SHA-256) every file in the four folders and compares the list with the one the current zip was built from. The zip is rebuilt only when a file was added, removed, renamed or changed. Otherwise the log shows `Complete pack: no change`.
-- **Kept off Box.** The zip is written to `%LOCALAPPDATA%\BooksToPDF\Isvara Complete Pack.zip`, with the file list it was built from in `Isvara Complete Pack.zip.sources.txt`. Delete either file to force a rebuild.
+- **Kept off Box.** The zip is written to `%LOCALAPPDATA%\LaptopToVercel\Isvara Complete Pack.zip`, with the file list it was built from in `Isvara Complete Pack.zip.sources.txt`. Delete either file to force a rebuild.
 - **Uploaded like the PDFs.** It goes to `downloads/Isvara Complete Pack.zip` with the same hash check and replaces the previous version, so its URL stays the same.
 - If one of the four folders is missing, the zip is not rebuilt (a partial pack is never uploaded) and the log says which folder.
 - The window shows the pack's progress in the log only; it has no document row.
@@ -61,7 +61,7 @@ The token is encrypted with Windows DPAPI and saved to `%USERPROFILE%\.secrets\v
 | Word source (`$wordFolderPath`) | `C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide\Editable format` |
 | PDF output (`$pdfFolderPath`) | `C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide` |
 | Complete pack sources (`$PackRoot`, `$PackFolders`) | `The Guide\Editable format`, `Calculators`, `Diagrams` and `Reports` under `C:\Users\iwan rahabok\Box\Private Cloud Management` |
-| Complete pack zip (`$ZipPath`) | `%LOCALAPPDATA%\BooksToPDF\Isvara Complete Pack.zip` |
+| Complete pack zip (`$ZipPath`) | `%LOCALAPPDATA%\LaptopToVercel\Isvara Complete Pack.zip` |
 
 Edit the two variables at the top of the script to change the Word and PDF folders. The pack folders are parameters of `Make Complete Pack.ps1`.
 
@@ -83,7 +83,7 @@ Closing the window during a run asks for confirmation. It then stops the job and
 
 ## Running it
 
-- **Desktop icon:** double-click **Books to PDF** on the desktop. It opens the progress window with no console. Run `.\Create Desktop Shortcut.ps1` once to create or update it.
+- **Desktop icon:** double-click **Laptop to Vercel** on the desktop. It opens the progress window with no console. Run `.\Create Desktop Shortcut.ps1` once to create or update it.
 - **Window:**
 
   ```powershell

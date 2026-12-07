@@ -2,7 +2,7 @@
 $wordFolderPath = "C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide\Editable format"
 $pdfFolderPath  = "C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide"
 
-$Host.UI.RawUI.WindowTitle = "Books to PDF"
+$Host.UI.RawUI.WindowTitle = "Laptop to Vercel"
 
 # Keep the window open when launched from the desktop shortcut
 function Wait-AndExit($code) {
@@ -16,7 +16,7 @@ $wordFiles = @(Get-ChildItem -Path $wordFolderPath -Filter "*.docx" | Where-Obje
 $total = $wordFiles.Count
 $index = 0
 
-Write-Host "Books to PDF: $total Word document(s) in '$wordFolderPath'" -ForegroundColor Cyan
+Write-Host "Laptop to Vercel: $total Word document(s) in '$wordFolderPath'" -ForegroundColor Cyan
 Write-Host ""
 
 foreach ($file in $wordFiles) {
