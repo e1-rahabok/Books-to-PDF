@@ -8,7 +8,7 @@ param(
     [string]$BlobPrefix    = "downloads/",
     [string]$TokenPath     = "$HOME\.secrets\vercel-blob-isvara-media.xml",
     [string]$StatePath     = "$HOME\.secrets\vercel-upload-state.json",   # SHA-256 of each file at its last upload
-    [string]$PackPath      = (Join-Path $env:LOCALAPPDATA "BooksToPDF\Isvara Complete Pack.zip")   # built by "Make Complete Pack.ps1"
+    [string]$PackPath      = (Join-Path $env:LOCALAPPDATA "LaptopToVercel\Isvara Complete Pack.zip")   # built by "Make Complete Pack.ps1"
 )
 
 if (-not $TocFolderPath) { $TocFolderPath = Join-Path $PdfFolderPath "TOC" }

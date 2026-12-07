@@ -4,7 +4,7 @@
 param(
     [string]$PackRoot    = "C:\Users\iwan rahabok\Box\Private Cloud Management",
     [string[]]$PackFolders = @("The Guide\Editable format", "Calculators", "Diagrams", "Reports"),   # relative to $PackRoot
-    [string]$ZipPath     = (Join-Path $env:LOCALAPPDATA "BooksToPDF\Isvara Complete Pack.zip")
+    [string]$ZipPath     = (Join-Path $env:LOCALAPPDATA "LaptopToVercel\Isvara Complete Pack.zip")
 )
 
 Add-Type -AssemblyName System.IO.Compression
