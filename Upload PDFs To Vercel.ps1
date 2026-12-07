@@ -1,4 +1,4 @@
-# Uploads the book PDFs and the heading-only TOC Word files whose content changed to the Vercel Blob store.
+# Uploads the book PDFs, the heading-only TOC Word files and "Isvara Complete Pack.zip" to the Vercel Blob store when their content changed.
 # Each upload replaces the file with the same name. The read-write token is stored DPAPI-encrypted outside the repository (see "Set Vercel Token.ps1").
 param(
     [string]$PdfFolderPath  = "C:\Users\iwan rahabok\Box\Private Cloud Management\The Guide",
@@ -7,7 +7,8 @@ param(
     [string[]]$BookNames,                     # base names to consider; defaults to every book in the folders
     [string]$BlobPrefix    = "downloads/",
     [string]$TokenPath     = "$HOME\.secrets\vercel-blob-isvara-media.xml",
-    [string]$StatePath     = "$HOME\.secrets\vercel-upload-state.json"   # SHA-256 of each file at its last upload
+    [string]$StatePath     = "$HOME\.secrets\vercel-upload-state.json",   # SHA-256 of each file at its last upload
+    [string]$PackPath      = (Join-Path $env:LOCALAPPDATA "BooksToPDF\Isvara Complete Pack.zip")   # built by "Make Complete Pack.ps1"
 )
 
 if (-not $TocFolderPath) { $TocFolderPath = Join-Path $PdfFolderPath "TOC" }
@@ -18,6 +19,9 @@ $apiVersion = "11"
 # Build the heading-only TOC files first (silent unless one fails)
 & (Join-Path $PSScriptRoot "Make TOC Word Files.ps1") -WordFolderPath $WordFolderPath -TocFolderPath $TocFolderPath -BookNames $BookNames
 
+# Rebuild the complete pack zip if any of its files changed
+& (Join-Path $PSScriptRoot "Make Complete Pack.ps1") -ZipPath $PackPath
+
 if (-not (Test-Path $TokenPath)) {
     Write-Host "Vercel upload skipped: no token at '$TokenPath'. Run 'Set Vercel Token.ps1' once to add it." -ForegroundColor Yellow
     return
@@ -25,7 +29,7 @@ if (-not (Test-Path $TokenPath)) {
 $token   = (Import-Clixml $TokenPath).GetNetworkCredential().Password
 $headers = @{ authorization = "Bearer $token"; "x-api-version" = $apiVersion }
 
-# PDFs first, then TOC Word files. Each entry: local file, blob path, content type, and a key for the saved hash.
+# PDFs first, then TOC Word files, then the complete pack. Each entry: local file, blob path, content type, and a key for the saved hash.
 $pdfFiles = @(Get-ChildItem -Path $PdfFolderPath -Filter "*.pdf" |
               Where-Object { -not $BookNames -or $BookNames -contains $_.BaseName })
 $tocFiles = @()
@@ -39,6 +43,10 @@ foreach ($pdf in $pdfFiles) {
 }
 foreach ($toc in $tocFiles) {
     $items += [pscustomobject]@{ File = $toc; Key = "toc/" + $toc.Name; Pathname = $BlobPrefix + "toc/" + $toc.Name; ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"; IsToc = $true }
+}
+if (Test-Path $PackPath) {
+    $pack = Get-Item $PackPath
+    $items += [pscustomobject]@{ File = $pack; Key = $pack.Name; Pathname = $BlobPrefix + $pack.Name; ContentType = "application/zip"; IsToc = $false }
 }
 $total = $items.Count
 $index = 0
